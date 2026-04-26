@@ -1,11 +1,14 @@
-#### Hướng dẫn cài đặt nhanh
+#### Quick setup guide
 
-1. Gắn script `CircularScrollVertical.cs`/`CircularScrollHorizontal.cs` vào *GameObject* có chứa *ScrollRect* (đặt nơi khác cũng được 😅).
+1. Attach the `CircularScrollVertical.cs`/`CircularScrollHorizontal.cs` script to *GameObject* containing *ScrollRect* (you can place it elsewhere too 😅).
 
-2. Kéo các biến `ScrollRect` và `ContentRT` cho `CircularScrollVertical.cs`/`CircularScrollHorizontal.cs` trên cửa sổ Inspector. Khai báo số lượng hiển thị danh sách tối đa vào `TotalItems` (hoặc set bằng code). Các biến khác hiện trên Inspector sẽ tự động cập nhật.
+2. Drag the `ScrollRect` and `ContentRT` variables for `CircularScrollVertical.cs`/`CircularScrollHorizontal.cs` onto the Inspector window. Set the maximum number of list items to display in `TotalItems` (or set it via code). Other variables displayed in the Inspector will update automatically.
 
-3. Cấu hình các UI item trong danh sách làm object con của game object *Content* (nên để số lượng vừa đủ kín vùng nhìn - Viewport)
+3. Configure the UI items in the list as child objects of the *Content* game object (make sure there are just enough to fill the viewport)
 
-4. Cấu hình `CircularScrollVertical.cs`/`CircularScrollHorizontal.cs` bằng hàm `Init()` với tham số là hàm callback cập nhật dữ liệu. Xem script mẫu `ItemLoader.cs` và scene mẫu *Scene_CircularScroll.*
+4. Configure `CircularScrollVertical.cs`/`CircularScrollHorizontal.cs` using the `Init()` function with a callback function as a parameter to update data. See the sample script `ItemLoader.cs` and the sample scene *Scene_CircularScroll.*
 
-5. Get danh sách các UI item trong *Content* bằng hàm `TryGetComponentsInContentChildren()` . Xem script mẫu `ItemLoader.cs` và scene mẫu *Scene_CircularScroll.*
+5. Retrieve the list of UI items in *Content* using the `TryGetComponentsInContentChildren()` function. See the sample script `ItemLoader.cs` and the sample scene *Scene_CircularScroll.*
+
+
+[Doc](https://luong-tho-thanh-son.notion.site/Circular-Scroll-Infinite-Loop-02fcbf2db373838faabb81ec69e8fe7c)

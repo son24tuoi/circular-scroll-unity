@@ -1,38 +1,40 @@
-# Circular Scroll
+# Circular Scroll - Infinite Loop
 
 <p align="center">
 <img src="Assets/CircularScroll/Images/circular-scroll-vertical-gif.gif" width="45%" />
 <img src="Assets/CircularScroll/Images/circular-scroll-horizontal-gif.gif" width="45%" />
 </p>
 
-Hệ thống scroll giúp tối ưu hóa hiệu năng bằng cách tái sử dụng các phần tử UI (GameObject). Thay vì khởi tạo hàng ngàn vật phẩm gây tốn bộ nhớ RAM và làm giảm tốc độ xử lý CPU, hệ thống này chỉ duy trì một số lượng nhỏ các phần tử đủ để hiển thị trên màn hình và cập nhật dữ liệu của chúng khi được cuộn.
+Allows users to scroll through content and loop infinitely when reaching the end of the list.
 
-#### Tính năng chính
+The scroll system optimizes performance by reusing UI elements (GameObjects). Instead of instantiating thousands of objects—which consumes RAM and slows down CPU processing—this system maintains only a small number of elements sufficient to display on the screen and updates their data as the user scrolls.
 
-- Hiệu năng cao: Chỉ khởi tạo số lượng Object tối thiểu cần thiết để lấp đầy vùng nhìn (Viewport).
-- Hỗ trợ dữ liệu lớn: Có thể hiển thị danh sách lên đến hàng nghìn mà không làm tăng mức tiêu thụ tài nguyên.
-- Dễ dàng tích hợp: Dựa trên ScrolllRect tiêu chuẩn của Unity UI, có thể tùy chỉnh source code theo ý muốn cá nhân.
+#### Key Features
 
-#### So sánh với truyền thống
+- High Performance: Only creates the minimum number of objects necessary to fill the viewport.
+- Support for large datasets: Can display lists of up to thousands of items without increasing resource consumption.
+- Easy integration: Based on Unity UI’s standard ScrollRect, the source code can be customized to suit individual preferences.
 
-| **Tiêu chí** | **Scroll truyền thống** | **Scroll tái sử dụng** |
+#### Comparison with Traditional Methods
+
+| Criteria | Traditional Scroll | Reusable Scroll |
 | --- | --- | --- |
-| **Số lượng Object** | Bằng tổng số lượng data → data càng nhiều - object càng nhiều. | Cố định, thường gấp 2 lần số lượng có thể thấy trong vùng nhìn (viewport). |
-| **Tiêu tốn bộ nhớ RAM** | Tăng dần theo dữ liệu | Thấp và ổn định |
+| Number of Objects | Equal to the total amount of data → the more data, the more objects. | Fixed, typically twice the number visible in the viewport. |
+| RAM usage | Increases gradually with data | Low and stable |
 
-#### Nguyên lý hoạt động
+#### Operating principle
 
-- Phân trang: Sử dụng biến `pageIndex` để kiểm soát giới hạn dữ liệu.
-- Dịch chuyển: Khi *Content* đến vùng biên của *Viewport*, nó sẽ được đưa về vị trí thích hợp để có thể cuộn được tiếp (đồng thời cập nhật dữ liệu hiển thị).
+- Pagination: Uses the `pageIndex` variable to control the data boundary.
+- Scrolling: When *content* reaches the edge of *the viewport* , it is moved to the appropriate position to allow further scrolling (while updating the displayed data).
 
-#### Hướng dẫn cài đặt nhanh
+#### Quick setup guide
 
-1. Gắn script `CircularScrollVertical.cs`/`CircularScrollHorizontal.cs` vào *GameObject* có chứa *ScrollRect* (đặt nơi khác cũng được 😅).
+1. Attach the `CircularScrollVertical.cs`/`CircularScrollHorizontal.cs` script to *GameObject* containing *ScrollRect* (you can place it elsewhere too 😅).
 
-2. Kéo các biến `ScrollRect` và `ContentRT` cho `CircularScrollVertical.cs`/`CircularScrollHorizontal.cs` trên cửa sổ Inspector. Khai báo số lượng hiển thị danh sách tối đa vào `TotalItems` (hoặc set bằng code). Các biến khác hiện trên Inspector sẽ tự động cập nhật.
+2. Drag the `ScrollRect` and `ContentRT` variables for `CircularScrollVertical.cs`/`CircularScrollHorizontal.cs` onto the Inspector window. Set the maximum number of list items to display in `TotalItems` (or set it via code). Other variables displayed in the Inspector will update automatically.
 
-3. Cấu hình các UI item trong danh sách làm object con của game object *Content* (nên để số lượng vừa đủ kín vùng nhìn - Viewport)
+3. Configure the UI items in the list as child objects of the *Content* game object (make sure there are just enough to fill the viewport)
 
-4. Cấu hình `CircularScrollVertical.cs`/`CircularScrollHorizontal.cs` bằng hàm `Init()` với tham số là hàm callback cập nhật dữ liệu. Xem script mẫu `ItemLoader.cs` và scene mẫu *Scene_CircularScroll.*
+4. Configure `CircularScrollVertical.cs`/`CircularScrollHorizontal.cs` using the `Init()` function with a callback function as a parameter to update data. See the sample script `ItemLoader.cs` and the sample scene *Scene_CircularScroll.*
 
-5. Get danh sách các UI item trong *Content* bằng hàm `TryGetComponentsInContentChildren()` . Xem script mẫu `ItemLoader.cs` và scene mẫu *Scene_CircularScroll.*
+5. Retrieve the list of UI items in *Content* using the `TryGetComponentsInContentChildren()` function. See the sample script `ItemLoader.cs` and the sample scene *Scene_CircularScroll.*
